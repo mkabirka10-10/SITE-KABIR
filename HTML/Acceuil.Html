@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAISON Aris — Old Money Africain | Made in Sénégal</title>
+  <meta name="description" content="Sène Luxe — Vêtements de luxe africains, élégance intemporelle Made in Sénégal." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <button class="menu-close">✕</button>
+  <a href="index.html">Accueil</a>
+  <a href="collection.html">Collection</a>
+  <a href="boutique.html">Boutique</a>
+  <a href="panier.html">Panier</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <span class="logo-main">Maison Aris</span>
+    <span class="logo-sub">Dakar · Made in Sénégal</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Accueil</a></li>
+    <li><a href="collection.html">Collection</a></li>
+    <li><a href="boutique.html">Boutique</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="panier.html" class="cart-icon">
+      🛍
+      <span class="cart-count">0</span>
+    </a>
+    <div class="nav-hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <p class="hero-label">Collection Printemps–Été 2025 · Dakar, Sénégal</p>
+    <h1 class="hero-title">
+      L'élégance<br/>
+      <em>africaine</em><br/>
+      intemporelle
+    </h1>
+    <p class="hero-subtitle">Vêtements Old Money · Bazin Riche · Broderies Artisanales · Fait Main à Dakar</p>
+    <div class="hero-cta">
+      <a href="collection.html" class="btn-primary"><span>Découvrir la Collection</span></a>
+      <a href="boutique.html" class="btn-outline">Notre Histoire</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Défiler</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- FEATURES STRIP -->
+<div class="features-strip">
+  <div class="feature-item">
+    <span class="feature-icon">🧵</span>
+    <div class="feature-text">
+      <strong>Artisanat Sénégalais</strong>
+      <span>Chaque pièce tissée à la main</span>
+    </div>
+  </div>
+  <div class="feature-item">
+    <span class="feature-icon">🌿</span>
+    <div class="feature-text">
+      <strong>Matières Nobles</strong>
+      <span>Bazin riche, soie, lin naturel</span>
+    </div>
+  </div>
+  <div class="feature-item">
+    <span class="feature-icon">✦</span>
+    <div class="feature-text">
+      <strong>Éditions Limitées</strong>
+      <span>Pièces uniques numérotées</span>
+    </div>
+  </div>
+  <div class="feature-item">
+    <span class="feature-icon">🚚</span>
+    <div class="feature-text">
+      <strong>Livraison Dakar</strong>
+      <span>24h · Afrique 3–5 jours</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED COLLECTION -->
+<section>
+  <div class="section-header fade-in">
+    <p class="section-tag">Sélection Exclusive</p>
+    <h2 class="section-title">Nos Pièces <em>Phares</em></h2>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card fade-in" data-category="boubou">
+      <div class="product-image-wrap">
+        <div class="product-image-placeholder">
+          <span class="placeholder-icon">👘</span>
+        </div>
+        <span class="product-badge new">Nouveau</span>
+        <div class="product-overlay">
+          <button class="product-add-btn" onclick="addToCart({id:'p1',name:'Grand Boubou Sénateur',category:'Boubou',price:185000,size:'M',color:'Bleu Nuit',material:'Bazin riche',emoji:'👘',description:'Grand Boubou Sénateur en bazin riche brodé, coupe ample magistrale, broderies dorées à la main.'})">
+            Ajouter au Panier
+          </button>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-category">Boubou</p>
+        <h3 class="product-name">Grand Boubou Sénateur</h3>
+        <p class="product-price"><span class="price-main">185 000 FCFA</span></p>
+      </div>
+    </div>
+
+    <div class="product-card fade-in" data-category="kaftan">
+      <div class="product-image-wrap">
+        <div class="product-image-placeholder">
+          <span class="placeholder-icon">🥻</span>
+        </div>
+        <span class="product-badge">Best-seller</span>
+        <div class="product-overlay">
+          <button class="product-add-btn" onclick="addToCart({id:'p2',name:'Kaftan Royale Dakar',category:'Kaftan',price:145000,size:'M',color:'Or & Ivoire',material:'Soie naturelle',emoji:'🥻',description:'Kaftan Royale Dakar en soie naturelle avec broderies géométriques inspirées des motifs wolof anciens.'})">
+            Ajouter au Panier
+          </button>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-category">Kaftan</p>
+        <h3 class="product-name">Kaftan Royale Dakar</h3>
+        <p class="product-price"><span class="price-main">145 000 FCFA</span></p>
+      </div>
+    </div>
+
+    <div class="product-card fade-in" data-category="ensemble">
+      <div class="product-image-wrap">
+        <div class="product-image-placeholder">
+          <span class="placeholder-icon">🩱</span>
+        </div>
+        <div class="product-overlay">
+          <button class="product-add-btn" onclick="addToCart({id:'p3',name:'Ensemble Sabar Chic',category:'Ensemble',price:98000,size:'M',color:'Terracotta',material:'Lin & Coton',emoji:'🩱',description:'Ensemble Sabar Chic deux pièces en lin et coton certifié, teinture naturelle aux plantes.'})">
+            Ajouter au Panier
+          </button>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-category">Ensemble</p>
+        <h3 class="product-name">Ensemble Sabar Chic</h3>
+        <p class="product-price"><span class="price-main">98 000 FCFA</span></p>
+      </div>
+    </div>
+
+    <div class="product-card fade-in" data-category="robe">
+      <div class="product-image-wrap">
+        <div class="product-image-placeholder">
+          <span class="placeholder-icon">👗</span>
+        </div>
+        <span class="product-badge new">Nouveau</span>
+        <div class="product-overlay">
+          <button class="product-add-btn" onclick="addToCart({id:'p4',name:'Robe Gorée Sunset',category:'Robe',price:120000,size:'M',color:'Coucher de soleil',material:'Wax premium',emoji:'👗',description:'Robe Gorée Sunset en wax premium imprimé exclusif, silhouette élancée, fente latérale raffinée.'})">
+            Ajouter au Panier
+          </button>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-category">Robe</p>
+        <h3 class="product-name">Robe Gorée Sunset</h3>
+        <p class="product-price"><span class="price-main">120 000 FCFA</span></p>
+      </div>
+    </div>
+
+  </div>
+  <div style="text-align:center; margin-top:3rem;" class="fade-in">
+    <a href="collection.html" class="btn-outline" style="color:var(--terre); border-color:var(--terre);">Voir Toute la Collection</a>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<section class="about-section" style="background: var(--ivoire);">
+  <div class="about-grid">
+    <div class="about-image fade-in">
+      <div class="gemini_2">
+        <div style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;flex-direction:column;gap:1rem;">
+          <span style="font-size:5rem;opacity:0.4;">🏛</span>
+          <p style="color:var(--or-clair);font-family:var(--font-display);font-size:1.2rem;font-style:italic;">Ateliers de Dakar</p>
+        </div>
+      </div>
+      <div class="about-image-accent"></div>
+    </div>
+    <div class="about-text fade-in">
+      <p class="section-tag">Notre Maison</p>
+      <h2 class="section-title">L'Art de s'habiller<br/><em>à l'Africaine</em></h2>
+      <p>Fondée à Dakar, Sène Luxe naît d'une vision : célébrer l'élégance africaine intemporelle. Nous puisons dans les codes du style "Old Money" — sobriété, qualité, héritage — pour les fusionner avec l'art textile sénégalais millénaire.</p>
+      <p>Chaque vêtement est conçu dans nos ateliers de la Médina, par des artisans maîtres qui perpétuent les techniques ancestrales de broderie et de tissage du bazin riche.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <span class="stat-number">12</span>
+          <span class="stat-label">Artisans</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">200+</span>
+          <span class="stat-label">Pièces vendues</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Made in Sénégal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header fade-in">
+    <p class="section-tag">Ils nous font confiance</p>
+    <h2 class="section-title">La Parole de <em>Nos Clients</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-in">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">J'ai porté mon Grand Boubou Sénateur pour un mariage à Saint-Louis. L'admiration dans les regards était indescriptible. Une qualité exceptionnelle.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">A</div>
+        <div class="author-info">
+          <p class="name">Amadou Fall</p>
+          <p class="location">Saint-Louis, Sénégal</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-in">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Le Kaftan Royale est une œuvre d'art portée. Les broderies sont d'une finesse rare. Je commande toutes mes tenues de cérémonie chez Sène Luxe désormais.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">F</div>
+        <div class="author-info">
+          <p class="name">Fatou Diallo</p>
+          <p class="location">Dakar, Sénégal</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-in">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Vivant à Paris, je cherchais une marque qui incarne l'élégance africaine authentique. Sène Luxe est exactement ça — du luxe discret, de l'héritage porté avec fierté.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">M</div>
+        <div class="author-info">
+          <p class="name">Moussa Ndiaye</p>
+          <p class="location">Paris, France</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="section-header">
+    <p class="section-tag">Restez Informé</p>
+    <h2 class="section-title" style="color:var(--ivoire);">Rejoignez notre <em>cercle</em></h2>
+  </div>
+  <p>Recevez nos nouvelles collections, invitations exclusives et offres réservées aux membres.</p>
+  <form class="newsletter-form" onsubmit="return false;">
+    <input type="email" placeholder="Votre adresse e-mail" required />
+    <button type="submit">S'inscrire</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-main">Sène Luxe</div>
+      <div class="logo-sub">Old Money Africain · Made in Sénégal</div>
+      <p>L'élégance africaine intemporelle, tissée à la main dans nos ateliers de Dakar depuis 2020.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">ig</a>
+        <a href="#" class="social-btn">fb</a>
+        <a href="#" class="social-btn">tw</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="collection.html">Collection</a></li>
+        <li><a href="boutique.html">Boutique</a></li>
+        <li><a href="panier.html">Panier</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Informations</h4>
+      <ul>
+        <li><a href="#">Guide des Tailles</a></li>
+        <li><a href="#">Livraison & Retours</a></li>
+        <li><a href="#">Entretien des Pièces</a></li>
+        <li><a href="#">Commande Personnalisée</a></li>
+        <li><a href="#">Programme Fidélité</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Contact</h4>
+      <p><span>📍</span><span>12 Rue Félix Faure, Médina, Dakar, Sénégal</span></p>
+      <p><span>📞</span><span>+221 77 833 94 77</span></p>
+      <p><span>✉</span><span>Maison Aris@dakar.sn</span></p>
+      <p><span>🕐</span><span>Lun–Sam : 9h–19h</span></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Maison Aris. Tous droits réservés. Made in Dakar 🇸🇳</p>
+    <p><a href="#">Politique de confidentialité</a> · <a href="#">CGV</a></p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

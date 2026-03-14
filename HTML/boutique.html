@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notre Boutique — Sène Luxe</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .story-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 4rem;
+    }
+    .story-lead {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--terre);
+      max-width: 800px;
+      line-height: 1.6;
+      margin-bottom: 3rem;
+      border-left: 3px solid var(--or);
+      padding-left: 2rem;
+    }
+    .story-body p {
+      font-size: 0.9rem;
+      color: var(--gris);
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+      max-width: 700px;
+    }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 4rem;
+    }
+    .process-step {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border: 1px solid var(--sable);
+      position: relative;
+      background: var(--blanc);
+    }
+    .process-step::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--or);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+    .process-step:hover::before { transform: scaleX(1); }
+    .step-number {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--or);
+      opacity: 0.4;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .step-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .step-title {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terre);
+      margin-bottom: 0.8rem;
+    }
+    .step-desc { font-size: 0.8rem; color: var(--gris); line-height: 1.7; }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .team-card { text-align: center; }
+    .team-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--terre), var(--or));
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+    .team-name {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--terre);
+      margin-bottom: 0.3rem;
+    }
+    .team-role {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 0.8rem;
+    }
+    .team-bio { font-size: 0.78rem; color: var(--gris); line-height: 1.7; }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .value-card {
+      padding: 2.5rem;
+      background: var(--ivoire);
+    }
+    .value-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .value-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--terre);
+      margin-bottom: 0.8rem;
+    }
+    .value-desc { font-size: 0.8rem; color: var(--gris); line-height: 1.7; }
+
+    .press-strip {
+      background: var(--noir);
+      padding: 3rem 4rem;
+      text-align: center;
+    }
+    .press-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gris);
+      margin-bottom: 2rem;
+    }
+    .press-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+    .press-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-style: italic;
+      color: rgba(201,168,76,0.4);
+      transition: var(--transition);
+    }
+    .press-logo:hover { color: var(--or); }
+
+    @media (max-width: 900px) {
+      .process-grid { grid-template-columns: repeat(2, 1fr); padding: 0 2rem; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+      .story-section { padding: 3rem 2rem; }
+    }
+    @media (max-width: 600px) {
+      .process-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <button class="menu-close">✕</button>
+  <a href="index.html">Accueil</a>
+  <a href="collection.html">Collection</a>
+  <a href="boutique.html">Boutique</a>
+  <a href="panier.html">Panier</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar light">
+  <a href="index.html" class="nav-logo">
+    <span class="logo-main">Sène Luxe</span>
+    <span class="logo-sub">Dakar · Made in Sénégal</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="collection.html">Collection</a></li>
+    <li><a href="boutique.html" class="active">Boutique</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="panier.html" class="cart-icon" style="color:var(--terre)">
+      🛍
+      <span class="cart-count">0</span>
+    </a>
+    <div class="nav-hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-pattern"></div>
+  <div class="page-header-content">
+    <p class="breadcrumb"><a href="index.html">Accueil</a> / Notre Boutique</p>
+    <h1 class="page-title">Notre <em>Histoire</em></h1>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story-section">
+  <p class="story-lead fade-in">
+    "Nous croyons que l'élégance africaine n'a rien à envier aux grandes maisons du monde. Elle est simplement différente — plus profonde, plus ancrée, plus vraie."
+  </p>
+  <div class="story-body fade-in">
+    <p>Sène Luxe est née en 2020 dans un atelier de 40m² au cœur de la Médina de Dakar. Son fondateur, Mamadou Sène, ancien ingénieur textile de retour de Lyon, avait une vision simple : créer des vêtements africains de luxe authentique, capables de défiler dans les palaces comme dans les cérémonies familiales.</p>
+    <p>Le style "Old Money" africain que nous défendons n'est pas une imitation de l'Occident. C'est l'élégance de nos grands-pères en boubou blanc le vendredi, c'est la femme sénégalaise en bazin brodé qui entre dans une pièce et arrête les conversations. C'est cette sobriété princière, cet héritage porté avec une dignité naturelle.</p>
+    <p>Aujourd'hui, Sène Luxe réunit 12 artisans maîtres — brodeurs, teinturiers, couturiers — dont la plupart ont appris leur art de leurs parents. Chaque pièce que nous créons est signée, numérotée, et livrée avec son certificat d'authenticité.</p>
+  </div>
+  <div style="margin-top: 2.5rem;" class="fade-in">
+    <a href="collection.html" class="btn-primary"><span>Découvrir notre collection</span></a>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section style="background: var(--ivoire); padding: 5rem 0;">
+  <div class="section-header fade-in" style="margin-bottom: 3rem; padding: 0 4rem;">
+    <p class="section-tag">Notre Savoir-Faire</p>
+    <h2 class="section-title">Du Fil à la <em>Pièce Maîtresse</em></h2>
+  </div>
+  <div class="process-grid">
+    <div class="process-step fade-in">
+      <div class="step-number">01</div>
+      <div class="step-icon">🌿</div>
+      <h3 class="step-title">Sélection des Matières</h3>
+      <p class="step-desc">Nous sourcions nos bazins, soies et linens chez des fournisseurs certifiés, privilégiant les fibres naturelles et les teintures végétales.</p>
+    </div>
+    <div class="process-step fade-in">
+      <div class="step-number">02</div>
+      <div class="step-icon">✂️</div>
+      <h3 class="step-title">Coupe Artisanale</h3>
+      <p class="step-desc">Chaque patron est tracé à la main par nos maîtres couturiers. Nous proposons des ajustements sur mesure pour toutes nos pièces.</p>
+    </div>
+    <div class="process-step fade-in">
+      <div class="step-number">03</div>
+      <div class="step-icon">🧵</div>
+      <h3 class="step-title">Broderie Traditionnelle</h3>
+      <p class="step-desc">Nos brodeurs maîtres travaillent à l'aiguille, point par point, en s'inspirant des motifs géométriques de l'art sénégalais ancestral.</p>
+    </div>
+    <div class="process-step fade-in">
+      <div class="step-number">04</div>
+      <div class="step-icon">✦</div>
+      <h3 class="step-title">Finition & Contrôle</h3>
+      <p class="step-desc">Chaque pièce passe par un contrôle qualité rigoureux en 7 points avant d'être signée, numérotée et emballée dans notre boîte signature.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section style="padding: 5rem 4rem;">
+  <div class="section-header fade-in">
+    <p class="section-tag">Les Mains qui Créent</p>
+    <h2 class="section-title">Notre <em>Équipe</em></h2>
+  </div>
+  <div class="team-grid">
+    <div class="team-card fade-in">
+      <div class="team-avatar">👨🏿‍🎨</div>
+      <h3 class="team-name">Mamadou Sène</h3>
+      <p class="team-role">Fondateur & Directeur Créatif</p>
+      <p class="team-bio">Ingénieur textile de formation, passionné d'élégance africaine depuis l'enfance. Il orchestre chaque collection avec l'exigence d'un perfectionniste et l'âme d'un artiste.</p>
+    </div>
+    <div class="team-card fade-in">
+      <div class="team-avatar">👩🏿‍🎨</div>
+      <h3 class="team-name">Aïssatou Diop</h3>
+      <p class="team-role">Maître Brodeuse</p>
+      <p class="team-bio">Héritière d'une lignée de brodeuses de Saint-Louis, Aïssatou perpétue des techniques vieilles de cinq générations. Ses motifs sont reconnaissables entre mille.</p>
+    </div>
+    <div class="team-card fade-in">
+      <div class="team-avatar">👨🏿‍💼</div>
+      <h3 class="team-name">Ibrahima Ba</h3>
+      <p class="team-role">Teinturier & Coloriste</p>
+      <p class="team-bio">Maître de l'indigo et des teintures végétales, Ibrahima crée des palettes chromatiques uniques en s'inspirant des paysages de Casamance et du Sahel.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section style="background: var(--noir); padding: 5rem 4rem;">
+  <div class="section-header fade-in">
+    <p class="section-tag">Ce Qui Nous Guide</p>
+    <h2 class="section-title" style="color: var(--ivoire);">Nos <em>Valeurs</em></h2>
+  </div>
+  <div class="values-grid">
+    <div class="value-card fade-in">
+      <div class="value-icon">🌍</div>
+      <h3 class="value-title">Authenticité Africaine</h3>
+      <p class="value-desc">Nous ne créons pas des vêtements "afro-inspirés". Nous créons de la mode africaine authentique, enracinée dans nos traditions et portée vers l'avenir.</p>
+    </div>
+    <div class="value-card fade-in">
+      <div class="value-icon">♻️</div>
+      <h3 class="value-title">Responsabilité Sociale</h3>
+      <p class="value-desc">10% de nos bénéfices financent la formation de jeunes artisans sénégalais. Nous croyons que le luxe doit créer de la valeur pour les communautés qui l'incarnent.</p>
+    </div>
+    <div class="value-card fade-in">
+      <div class="value-icon">⏳</div>
+      <h3 class="value-title">Mode Lente & Durable</h3>
+      <p class="value-desc">Nous produisons en petites séries limitées, jamais en masse. Chaque pièce est conçue pour durer des décennies, pas des saisons. L'anti-fast fashion.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<div class="press-strip fade-in">
+  <p class="press-label">Ils parlent de nous</p>
+  <div class="press-logos">
+    <span class="press-logo">L'Obs Afrique</span>
+    <span class="press-logo">Jeune Afrique Style</span>
+    <span class="press-logo">Dakar Actu Mode</span>
+    <span class="press-logo">African Fashion Week</span>
+    <span class="press-logo">RFM Lifestyle</span>
+  </div>
+</div>
+
+<!-- CTA -->
+<section style="background: var(--ivoire); padding: 5rem 4rem; text-align: center;">
+  <div class="fade-in">
+    <p class="section-tag">Rejoignez l'Aventure</p>
+    <h2 class="section-title" style="margin-bottom: 1.5rem;">Prêt à porter<br/><em>l'héritage</em> ?</h2>
+    <p style="color: var(--gris); font-size: 0.85rem; margin-bottom: 2.5rem;">Découvrez notre collection et trouvez la pièce qui vous ressemble.</p>
+    <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+      <a href="collection.html" class="btn-primary"><span>Voir la Collection</span></a>
+      <a href="contact.html" class="btn-outline" style="color: var(--terre); border-color: var(--terre);">Commande Personnalisée</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-main">Sène Luxe</div>
+      <div class="logo-sub">Old Money Africain · Made in Sénégal</div>
+      <p>L'élégance africaine intemporelle, tissée à la main dans nos ateliers de Dakar.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">ig</a>
+        <a href="#" class="social-btn">fb</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="collection.html">Collection</a></li>
+        <li><a href="boutique.html">Boutique</a></li>
+        <li><a href="panier.html">Panier</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Informations</h4>
+      <ul>
+        <li><a href="#">Guide des Tailles</a></li>
+        <li><a href="#">Commande Personnalisée</a></li>
+        <li><a href="#">Livraison & Retours</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Contact</h4>
+      <p><span>📍</span><span>12 Rue Félix Faure, Médina, Dakar</span></p>
+      <p><span>📞</span><span>+221 77 000 00 00</span></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Sène Luxe. Tous droits réservés. Made in Dakar 🇸🇳</p>
+    <p><a href="#">Politique de confidentialité</a> · <a href="#">CGV</a></p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panier — Sène Luxe</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <button class="menu-close">✕</button>
+  <a href="index.html">Accueil</a>
+  <a href="collection.html">Collection</a>
+  <a href="boutique.html">Boutique</a>
+  <a href="panier.html">Panier</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar light">
+  <a href="index.html" class="nav-logo">
+    <span class="logo-main">Sène Luxe</span>
+    <span class="logo-sub">Dakar · Made in Sénégal</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="collection.html">Collection</a></li>
+    <li><a href="boutique.html">Boutique</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="panier.html" class="cart-icon" style="color:var(--terre)">
+      🛍
+      <span class="cart-count">0</span>
+    </a>
+    <div class="nav-hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-pattern"></div>
+  <div class="page-header-content">
+    <p class="breadcrumb"><a href="index.html">Accueil</a> / Panier</p>
+    <h1 class="page-title">Mon <em>Panier</em></h1>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="cart-section">
+  <div class="cart-layout">
+
+    <!-- ITEMS -->
+    <div>
+      <!-- Cart progress steps -->
+      <div style="display:flex; align-items:center; gap:0; margin-bottom:3rem; padding-bottom:2rem; border-bottom:1px solid var(--sable);">
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <div style="width:28px;height:28px;background:var(--or);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:var(--noir);font-weight:400;">1</div>
+          <span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--or);">Panier</span>
+        </div>
+        <div style="flex:1;height:1px;background:var(--sable);margin:0 1rem;"></div>
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <div style="width:28px;height:28px;border:1px solid var(--sable);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:var(--gris);">2</div>
+          <span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gris);">Livraison</span>
+        </div>
+        <div style="flex:1;height:1px;background:var(--sable);margin:0 1rem;"></div>
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <div style="width:28px;height:28px;border:1px solid var(--sable);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:var(--gris);">3</div>
+          <span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gris);">Paiement</span>
+        </div>
+      </div>
+
+      <!-- Items container -->
+      <div id="cartItems"></div>
+
+      <!-- Empty state -->
+      <div id="cartEmpty" class="cart-empty" style="display:none;">
+        <div class="cart-empty-icon">🛍</div>
+        <h3>Votre panier est vide</h3>
+        <p>Vous n'avez pas encore sélectionné de pièce. Découvrez notre collection exclusive.</p>
+        <a href="collection.html" class="btn-primary"><span>Découvrir la Collection</span></a>
+      </div>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div id="orderSummary" style="display:none;">
+      <div class="order-summary">
+        <h3>Récapitulatif</h3>
+
+        <div class="summary-row">
+          <span class="label">Articles</span>
+          <span class="value" id="itemCount">0 article</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Sous-total</span>
+          <span class="value" id="subtotal">0 FCFA</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Livraison Dakar</span>
+          <span class="value" id="shipping">3 500 FCFA</span>
+        </div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-total">
+          <span class="label">Total</span>
+          <span class="value" id="total">0 FCFA</span>
+        </div>
+
+        <!-- Promo code -->
+        <div class="promo-input">
+          <input type="text" id="promoCode" placeholder="Code promo (SENELUXE10)" />
+          <button onclick="applyPromo()">Appliquer</button>
+        </div>
+
+        <button class="checkout-btn" onclick="checkout()">Commander Maintenant</button>
+        <a href="collection.html" class="continue-shopping">← Continuer mes achats</a>
+
+        <div class="secure-badges">
+          <div class="secure-badge"><span>🔒</span><span>Paiement sécurisé</span></div>
+          <div class="secure-badge"><span>🚚</span><span>Livraison offerte dès 50 000 FCFA</span></div>
+          <div class="secure-badge"><span>↩️</span><span>Retours 14 jours</span></div>
+        </div>
+
+        <!-- Delivery info -->
+        <div style="margin-top:1.5rem; padding:1.2rem; background:var(--blanc); border:1px solid var(--sable);">
+          <p style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--or);margin-bottom:0.8rem;">Informations Livraison</p>
+          <p style="font-size:0.75rem;color:var(--gris);line-height:1.6;">🇸🇳 Dakar : 24–48h · 3 500 FCFA<br/>🌍 Afrique : 3–5 jours · 15 000 FCFA<br/>✈️ International : 7–10 jours · 25 000 FCFA</p>
+        </div>
+      </div>
+
+      <!-- Recommended products -->
+      <div style="margin-top:2rem;">
+        <p style="font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--or);margin-bottom:1.5rem;">Vous aimerez aussi</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div style="border:1px solid var(--sable);padding:1rem;cursor:pointer;" onclick="addToCart({id:'p10',name:'Sac Lébu Tressé',category:'Accessoire',price:55000,size:'Unique',color:'Naturel',material:'Osier & Cuir',emoji:'👜',description:'Sac en osier naturel tressé à la main, anses cuir.'})">
+            <div style="font-size:1.5rem;margin-bottom:0.5rem;">👜</div>
+            <p style="font-size:0.7rem;color:var(--terre);font-family:var(--font-display);">Sac Lébu Tressé</p>
+            <p style="font-size:0.7rem;color:var(--or);">55 000 FCFA</p>
+          </div>
+          <div style="border:1px solid var(--sable);padding:1rem;cursor:pointer;" onclick="addToCart({id:'p11',name:'Écharpe Thiébou',category:'Accessoire',price:35000,size:'Unique',color:'Multicolore',material:'Soie & Lin',emoji:'🧣',description:'Écharpe en soie et lin, motifs africains exclusifs.'})">
+            <div style="font-size:1.5rem;margin-bottom:0.5rem;">🧣</div>
+            <p style="font-size:0.7rem;color:var(--terre);font-family:var(--font-display);">Écharpe Thiébou</p>
+            <p style="font-size:0.7rem;color:var(--or);">35 000 FCFA</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-main">Sène Luxe</div>
+      <div class="logo-sub">Old Money Africain · Made in Sénégal</div>
+      <p>L'élégance africaine intemporelle, tissée à la main dans nos ateliers de Dakar.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">ig</a>
+        <a href="#" class="social-btn">fb</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="collection.html">Collection</a></li>
+        <li><a href="boutique.html">Boutique</a></li>
+        <li><a href="panier.html">Panier</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Informations</h4>
+      <ul>
+        <li><a href="#">Guide des Tailles</a></li>
+        <li><a href="#">Livraison & Retours</a></li>
+        <li><a href="#">Commande Personnalisée</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Contact</h4>
+      <p><span>📍</span><span>12 Rue Félix Faure, Médina, Dakar</span></p>
+      <p><span>📞</span><span>+221 77 000 00 00</span></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Sène Luxe. Tous droits réservés. Made in Dakar 🇸🇳</p>
+    <p><a href="#">Politique de confidentialité</a> · <a href="#">CGV</a></p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
